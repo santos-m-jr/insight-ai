@@ -1,4 +1,5 @@
 import Sidebar from "@/components/Sidebar";
+import CampaignChart from "@/components/CampaignChart";
 
 const metrics = [
   {
@@ -85,12 +86,7 @@ export default function Dashboard() {
             <p className="mt-1 text-sm text-gray-500">
               Revenue and advertising performance over time.
             </p>
-
-            <div className="mt-6 flex h-64 items-center justify-center rounded-lg bg-gray-50">
-              <p className="text-sm text-gray-400">
-                Performance chart coming soon
-              </p>
-            </div>
+            <CampaignChart />
           </div>
 
           <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
