@@ -1,5 +1,6 @@
 import Sidebar from "@/components/Sidebar";
 import CampaignChart from "@/components/CampaignChart";
+import CsvUploader from "@/components/CsvUploader";
 
 const metrics = [
   {
@@ -111,6 +112,9 @@ export default function Dashboard() {
           </div>
 
         </div>
+        <div className="mt-8">
+  <CsvUploader />
+</div>
       </section>
     </main>
   );
