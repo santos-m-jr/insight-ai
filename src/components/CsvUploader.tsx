@@ -3,17 +3,16 @@
 import { useState } from "react";
 import Papa from "papaparse";
 import { Upload, FileCheck, AlertCircle } from "lucide-react";
+import type { Campaign } from "../types";
 
-interface Campaign {
-  campaign: string;
-  revenue: number;
-  adSpend: number;
-  conversions: number;
+interface CsvUploaderProps {
+  onUpload: (campaigns: Campaign[]) => void;
 }
 
-export default function CsvUploader() {
-  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
-  const [message, setMessage] = useState("");
+export default function CsvUploader({ onUpload }: CsvUploaderProps) {
+
+    const [campaigns, setCampaigns] = useState<Campaign[]>([]);
+    const [message, setMessage] = useState("");
 
   function handleFileUpload(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -53,10 +52,12 @@ export default function CsvUploader() {
           conversions: Number(row.conversions),
         }));
 
-        setCampaigns(parsedCampaigns);
-        setMessage(
-          `Successfully imported ${parsedCampaigns.length} campaigns.`
-        );
+setCampaigns(parsedCampaigns);
+onUpload(parsedCampaigns);
+
+setMessage(
+  `Successfully imported ${parsedCampaigns.length} campaigns.`
+);
       },
 
       error: () => {
