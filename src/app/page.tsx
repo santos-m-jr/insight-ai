@@ -7,6 +7,7 @@ import Sidebar from "@/components/Sidebar";
 import CampaignChart from "@/components/CampaignChart";
 import CsvUploader from "@/components/CsvUploader";
 import CampaignTable from "@/components/CampaignTable";
+import AIChat from "@/components/AIChat";
 
 export default function Dashboard() {
 
@@ -92,26 +93,9 @@ export default function Dashboard() {
             <CampaignChart campaigns={campaigns} />
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-gray-900">
-              AI Insights
-            </h2>
-
-            <p className="mt-1 text-sm text-gray-500">
-              Your marketing intelligence assistant.
-            </p>
-
-            <div className="mt-6 rounded-lg bg-indigo-50 p-4">
-              <p className="text-sm font-medium text-indigo-900">
-                Welcome to InsightAI
-              </p>
-
-              <p className="mt-2 text-sm text-indigo-700">
-                Upload your campaign data to start discovering trends,
-                analysing performance and generating insights.
-              </p>
-            </div>
-          </div>
+<div className="mt-8">
+  <AIChat />
+</div>
 
         </div>
         <div className="mt-8">
