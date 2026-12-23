@@ -2,13 +2,20 @@
 
 import { useState } from "react";
 import { Bot, Send, User } from "lucide-react";
+import type { Campaign } from "../types";
+import type { calculateMetrics } from "../lib/analytics";
 
 interface Message {
   role: "user" | "assistant";
   content: string;
 }
 
-export default function AIChat() {
+interface AIChatProps {
+  campaigns: Campaign[];
+  metrics: ReturnType<typeof calculateMetrics>;
+}
+
+export default function AIChat({ campaigns, metrics }: AIChatProps) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
@@ -42,7 +49,9 @@ export default function AIChat() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          message: userMessage,
+        message: userMessage,
+        campaigns,
+        metrics,
         }),
       });
 

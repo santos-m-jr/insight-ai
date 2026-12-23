@@ -94,7 +94,7 @@ export default function Dashboard() {
           </div>
 
 <div className="mt-8">
-  <AIChat />
+  <AIChat campaigns={campaigns} metrics={metrics} />
 </div>
 
         </div>
