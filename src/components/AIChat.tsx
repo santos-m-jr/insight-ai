@@ -13,22 +13,68 @@ export default function AIChat() {
     {
       role: "assistant",
       content:
-        "Hello! I'm your InsightAI marketing assistant. Upload your campaign data and ask me questions about your marketing performance.",
+        "Hello! I'm InsightAI. Ask me anything about marketing, advertising or campaign performance.",
     },
   ]);
 
   const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSend() {
-    if (!input.trim()) return;
+  async function handleSend(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-    const newMessage: Message = {
-      role: "user",
-      content: input,
-    };
+    if (!input.trim() || loading) return;
 
-    setMessages((previous) => [...previous, newMessage]);
+    const userMessage = input.trim();
+
+    setMessages((previous) => [
+      ...previous,
+      { role: "user", content: userMessage },
+    ]);
+
     setInput("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: userMessage,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Something went wrong.");
+      }
+
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: data.answer,
+        },
+      ]);
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Unable to contact the AI service.";
+
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: `Error: ${errorMessage}`,
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -45,7 +91,7 @@ export default function AIChat() {
             InsightAI Assistant
           </h2>
           <p className="text-xs text-gray-500">
-            Marketing intelligence
+            AI-powered marketing intelligence
           </p>
         </div>
       </div>
@@ -70,7 +116,7 @@ export default function AIChat() {
             </div>
 
             <div
-              className={`max-w-[80%] rounded-xl px-4 py-3 text-sm ${
+              className={`max-w-[80%] whitespace-pre-wrap rounded-xl px-4 py-3 text-sm ${
                 message.role === "user"
                   ? "bg-indigo-600 text-white"
                   : "bg-gray-100 text-gray-700"
@@ -80,27 +126,29 @@ export default function AIChat() {
             </div>
           </div>
         ))}
+
+        {loading && (
+          <div className="flex items-center gap-3 text-sm text-gray-400">
+            <Bot size={18} className="text-indigo-600" />
+            InsightAI is thinking...
+          </div>
+        )}
       </div>
 
       {/* Input */}
       <div className="border-t border-gray-100 p-4">
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            handleSend();
-          }}
-          className="flex gap-3"
-        >
+        <form onSubmit={handleSend} className="flex gap-3">
           <input
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            placeholder="Ask about your marketing performance..."
-            className="flex-1 rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-indigo-500"
+            placeholder="Ask InsightAI a question..."
+            disabled={loading}
+            className="flex-1 rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-indigo-500 disabled:bg-gray-50"
           />
 
           <button
             type="submit"
-            disabled={!input.trim()}
+            disabled={!input.trim() || loading}
             className="rounded-lg bg-indigo-600 px-4 text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Send size={18} />
